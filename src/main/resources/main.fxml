@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Root layout: TabPane with tabs for Insurance and Derivatives -->
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.insurance.controller.MainController"
+            prefWidth="1100" prefHeight="720"
+            style="-fx-background-color: #1a1a2e;">
+
+    <!-- ===== TOP TOOLBAR ===== -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #16213e; -fx-padding: 10;">
+            <Label text="🛡 Insurance Derivative Manager"
+                   style="-fx-font-size: 20px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" text="Ready"
+                   style="-fx-text-fill: #a0a0a0; -fx-font-size: 12px;"/>
+        </HBox>
+    </top>
+
+    <!-- ===== CENTER TAB PANE ===== -->
+    <center>
+        <TabPane fx:id="mainTabPane"
+                 tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-background-color: #1a1a2e;">
+
+            <!-- =================== INSURANCE TAB =================== -->
+            <Tab text="📋 Insurance Policies" fx:id="insuranceTab">
+                <SplitPane dividerPositions="0.45"
+                           style="-fx-background-color: #1a1a2e;">
+
+                    <!-- LEFT PANEL: Insurance form -->
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: #1a1a2e;"
+                                vbarPolicy="AS_NEEDED" hbarPolicy="NEVER">
+
+                        <VBox spacing="10" style="-fx-background-color: #16213e; -fx-padding: 15;">
+                            <Label text="Insurance Details"
+                                   style="-fx-font-size: 14px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+
+                            <!-- Type selector -->
+                            <Label text="Type:" style="-fx-text-fill: #c0c0c0;"/>
+                            <ComboBox fx:id="insuranceTypeCombo" prefWidth="280"
+                                      promptText="Select insurance type..."/>
+
+                            <!-- Common fields -->
+                            <Label text="Client:" style="-fx-text-fill: #c0c0c0;"/>
+                            <HBox spacing="10">
+                                <ComboBox fx:id="clientCombo" prefWidth="230" promptText="Select client..."
+                                          style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+                                <Button text="➕" onAction="#handleAddClient"
+                                        style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            </HBox>
+
+                            <Label text="Base Cost ($):" style="-fx-text-fill: #c0c0c0;"/>
+                            <TextField fx:id="baseCostField" promptText="e.g., 500.00"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                            <Label text="Base Risk Level (0.0 - 1.0):" style="-fx-text-fill: #c0c0c0;"/>
+                            <TextField fx:id="baseRiskField" promptText="e.g., 0.35"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                            <Label text="Coverage Amount ($):" style="-fx-text-fill: #c0c0c0;"/>
+                            <TextField fx:id="coverageAmountField" promptText="e.g., 2000"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                            <Label text="Deductible Field ($):" style="-fx-text-fill: #c0c0c0;"/>
+                            <TextField fx:id="deductibleField" promptText="e.g., 500"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                            <Label text="Start Date:" style="-fx-text-fill: #c0c0c0;"/>
+                            <DatePicker fx:id="startDatePicker" promptText="Select start date"
+                                        style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+
+                            <Label text="End Date:" style="-fx-text-fill: #c0c0c0;"/>
+                            <DatePicker fx:id="endDatePicker" promptText="Select end date"
+                                        style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+
+                            <Label text="Insurance Status:" style="-fx-text-fill: #c0c0c0;"/>
+                            <ComboBox fx:id="statusCombo" promptText="Select status"
+                                      style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+
+                            <!-- Dynamic type-specific fields container -->
+                            <Label text="Type-Specific Fields:" style="-fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+                            <VBox fx:id="typeSpecificFieldsBox" spacing="8"/>
+
+                            <!-- Action buttons -->
+                            <HBox spacing="8">
+                                <Button fx:id="addInsuranceBtn" text="➕ Add"
+                                        onAction="#handleAddInsurance"
+                                        style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-weight: bold;"
+                                        prefWidth="85"/>
+                                <Button fx:id="updateInsuranceBtn" text="✏️ Update"
+                                        onAction="#handleUpdateInsurance"
+                                        style="-fx-background-color: #0f3460; -fx-text-fill: white;"
+                                        prefWidth="85"/>
+                                <Button fx:id="deleteInsuranceBtn" text="🗑️ Delete"
+                                        onAction="#handleDeleteInsurance"
+                                        style="-fx-background-color: #533483; -fx-text-fill: white;"
+                                        prefWidth="85"/>
+                                <Button text="🔄 Clear"
+                                        onAction="#handleClearInsuranceForm"
+                                        style="-fx-background-color: #444; -fx-text-fill: white;"
+                                        prefWidth="85"/>
+                            </HBox>
+                        </VBox>
+
+                    </ScrollPane>
+
+                    <!-- RIGHT PANEL: Insurance table -->
+                    <VBox spacing="8" style="-fx-background-color: #1a1a2e; -fx-padding: 10;">
+                        <Label text="All Insurance Policies"
+                               style="-fx-font-size: 14px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+
+                        <FlowPane hgap="10" vgap="10">
+                            <ComboBox fx:id="filterClientCombo" promptText="All Clients" prefWidth="150"
+                                      style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+                            <ComboBox fx:id="filterTypeCombo" promptText="All Types" prefWidth="120"
+                                      style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+                            <ComboBox fx:id="filterStatusCombo" promptText="All Statuses" prefWidth="130"
+                                      style="-fx-base: #0f3460; -fx-control-inner-background: #0f3460;"/>
+                            <TextField fx:id="filterMinCost" promptText="Min Cost" prefWidth="80"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                            <TextField fx:id="filterMaxCost" promptText="Max Cost" prefWidth="80"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                            <Button text="🔍 Filter" onAction="#handleFilterInsurances"
+                                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button text="❌ Clear" onAction="#handleClearFilters"
+                                    style="-fx-background-color: #444; -fx-text-fill: white;"/>
+                        </FlowPane>
+
+                        <TableView fx:id="insuranceTable" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: #16213e;">
+                            <columns>
+                                <TableColumn fx:id="typeCol" text="Type" prefWidth="100"/>
+                                <TableColumn fx:id="clientCol" text="Client" prefWidth="150"/>
+                                <TableColumn fx:id="baseCostCol" text="Base Cost" prefWidth="100"/>
+                                <TableColumn fx:id="coverageCol" text="Coverage" prefWidth="120"/>
+                                <TableColumn fx:id="deductibleCol" text="Deductible" prefWidth="100"/>
+                                <TableColumn fx:id="finalCostCol" text="Final Cost" prefWidth="100"/>
+                                <TableColumn fx:id="riskCol" text="Real Risk" prefWidth="100"/>
+                                <TableColumn fx:id="statusCol" text="Status" prefWidth="100"/>
+                                <TableColumn fx:id="startDateCol" text="Start Date" prefWidth="100"/>
+                                <TableColumn fx:id="endDateCol" text="End Date" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+                        <HBox spacing="8">
+                            <Button text="🔃 Refresh" onAction="#handleRefreshInsurances"
+                                    style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                        </HBox>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+
+            <Tab text="👥 Clients" fx:id="clientsTab">
+                <SplitPane dividerPositions="0.35" style="-fx-background-color: #1a1a2e;">
+
+                    <VBox spacing="10" style="-fx-background-color: #16213e; -fx-padding: 15;">
+                        <Label text="Client Details" style="-fx-font-size: 14px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+
+                        <Label text="Full Name:" style="-fx-text-fill: #c0c0c0;"/>
+                        <TextField fx:id="clientNameInput" promptText="e.g., Ivan Franko" style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                        <Label text="Phone Number:" style="-fx-text-fill: #c0c0c0;"/>
+                        <TextField fx:id="clientPhoneInput" promptText="e.g., 0991234567" style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                        <Label text="Email:" style="-fx-text-fill: #c0c0c0;"/>
+                        <TextField fx:id="clientEmailInput" promptText="e.g., ivan@email.com" style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                        <Region VBox.vgrow="ALWAYS"/> <HBox spacing="8">
+                        <Button text="➕ Add" onAction="#handleSaveClientTab" style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80"/>
+                        <Button text="✏️ Update" onAction="#handleUpdateClientTab" style="-fx-background-color: #0f3460; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button fx:id="deleteClientBtn" text="🗑️ Delete" onAction="#handleDeleteClientTab" style="-fx-background-color: #533483; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🔄 Clear" onAction="#handleClearClientTab" style="-fx-background-color: #444; -fx-text-fill: white;" prefWidth="80"/>
+                    </HBox>
+                    </VBox>
+
+                    <VBox spacing="8" style="-fx-background-color: #1a1a2e; -fx-padding: 10;">
+                        <Label text="Clients Database" style="-fx-font-size: 14px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+                        <TableView fx:id="clientsTable" VBox.vgrow="ALWAYS" style="-fx-background-color: #16213e;">
+                            <columns>
+                                <TableColumn fx:id="cNameCol" text="Name" prefWidth="200"/>
+                                <TableColumn fx:id="cPhoneCol" text="Phone" prefWidth="150"/>
+                                <TableColumn fx:id="cEmailCol" text="Email" prefWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+
+            <!-- =================== DERIVATIVES TAB =================== -->
+            <Tab text="📦 Derivatives" fx:id="derivativesTab">
+                <SplitPane dividerPositions="0.35"
+                           style="-fx-background-color: #1a1a2e;">
+
+                    <!-- LEFT: Derivatives list + create form -->
+                    <VBox spacing="10" style="-fx-background-color: #16213e; -fx-padding: 15;">
+                        <Label text="Derivatives"
+                               style="-fx-font-size: 14px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+
+                        <Label text="Derivative Name:" style="-fx-text-fill: #c0c0c0;"/>
+                        <TextField fx:id="derivativeNameField" promptText="e.g., Premium Package 2024"
+                                   style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                        <HBox spacing="8">
+                            <Button fx:id="createDerivativeBtn" text="➕ Create"
+                                    onAction="#handleCreateDerivative"
+                                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-weight: bold;"
+                                    prefWidth="90"/>
+                            <Button fx:id="deleteDerivativeBtn" text="🗑️ Delete"
+                                    onAction="#handleDeleteDerivative"
+                                    style="-fx-background-color: #533483; -fx-text-fill: white;"
+                                    prefWidth="90"/>
+                        </HBox>
+
+                        <Label text="Select Derivative:" style="-fx-text-fill: #c0c0c0;"/>
+                        <ListView fx:id="derivativesList" VBox.vgrow="ALWAYS"
+                                  style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+
+                        <!-- Derivative summary stats -->
+                        <VBox spacing="4"
+                              style="-fx-background-color: #0f3460; -fx-padding: 10; -fx-background-radius: 5;">
+                            <Label text="📊 Statistics" style="-fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+                            <Label fx:id="totalValueLabel" text="Total Value: —"
+                                   style="-fx-text-fill: #a0e0a0; -fx-font-size: 13px;"/>
+                            <Label fx:id="obligationsCountLabel" text="Obligations: —"
+                                   style="-fx-text-fill: #c0c0c0;"/>
+                        </VBox>
+                    </VBox>
+
+                    <!-- RIGHT: Obligations in selected derivative -->
+                    <VBox spacing="8" style="-fx-background-color: #1a1a2e; -fx-padding: 10;">
+                        <Label text="Obligations in Selected Derivative"
+                               style="-fx-font-size: 14px; -fx-text-fill: #e94560; -fx-font-weight: bold;"/>
+
+                        <TableView fx:id="obligationsTable" VBox.vgrow="ALWAYS"
+                                   style="-fx-background-color: #16213e;">
+                            <columns>
+                                <TableColumn fx:id="obTypeCol" text="Type" prefWidth="80"/>
+                                <TableColumn fx:id="obClientCol" text="Client" prefWidth="130"/>
+                                <TableColumn fx:id="obFinalCostCol" text="Final Cost" prefWidth="100"/>
+                                <TableColumn fx:id="obRiskCol" text="Real Risk" prefWidth="90"/>
+                                <TableColumn fx:id="obCoverageCol" text="Coverage" prefWidth="100"/>
+                                <TableColumn fx:id="obDeductibleCol" text="Deductible" prefWidth="100"/>
+                                <TableColumn fx:id="obStatusCol" text="Status" prefWidth="100"/>
+                                <TableColumn fx:id="obStartDateCol" text="Start Date" prefWidth="100"/>
+                                <TableColumn fx:id="obEndDateCol" text="End Date" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+
+                        <!-- Add/Remove obligations -->
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Button fx:id="addObligationBtn" text="➕ Select &amp; Add Insurance"
+                                    onAction="#handleAddObligation"
+                                    style="-fx-background-color: #e94560; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button fx:id="removeObligationBtn" text="➖ Remove Selected"
+                                    onAction="#handleRemoveObligation"
+                                    style="-fx-background-color: #533483; -fx-text-fill: white;"/>
+                        </HBox>
+
+                        <!-- Analytics buttons -->
+                        <HBox spacing="8">
+                            <Button fx:id="sortByRiskBtn" text="⬇️ Sort by Risk"
+                                    onAction="#handleSortByRisk"
+                                    style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                            <Label text="Cost Range:" style="-fx-text-fill: #c0c0c0;"/>
+                            <TextField fx:id="minCostField" promptText="Min" prefWidth="70"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                            <Label text="—" style="-fx-text-fill: #c0c0c0;"/>
+                            <TextField fx:id="maxCostField" promptText="Max" prefWidth="70"
+                                       style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                            <Button fx:id="searchCostBtn" text="🔍 Search"
+                                    onAction="#handleSearchByCostRange"
+                                    style="-fx-background-color: #0f3460; -fx-text-fill: white;"/>
+                        </HBox>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- ===== BOTTOM STATUS BAR ===== -->
+    <bottom>
+        <HBox style="-fx-background-color: #16213e; -fx-padding: 5 10;">
+            <Label fx:id="bottomStatusLabel" text="Insurance Derivative Manager — Ready"
+                   style="-fx-text-fill: #606080; -fx-font-size: 11px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
